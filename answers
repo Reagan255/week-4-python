@@ -1,0 +1,46 @@
+Error Handling Lab
+def safe_read():
+    import os
+    filename = input("Enter the filename to read: ").strip()
+
+    if not os.path.exists(filename):
+        print("Error: File does not exist.")
+        return
+
+    try:
+        with open(filename, 'r', encoding='utf-8') as f:
+            content = f.read()
+    except PermissionError:
+        print("Error: Permission denied.")
+    except IsADirectoryError:
+        print("Error: That’s a directory, not a file.")
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+    else:
+        print("File content:")
+        print(content)
+
+# Run the function
+safe_read()
+File Read & Write Challenge
+def read_and_modify(input_path, output_path):
+    try:
+        with open(input_path, 'r', encoding='utf-8') as infile:
+            lines = infile.readlines()
+    except FileNotFoundError:
+        print(f"Error: '{input_path}' not found.")
+        return
+    except PermissionError:
+        print(f"Error: Permission denied while reading '{input_path}'.")
+        return
+    else:
+        # Modify content: prepend line numbers
+        modified = [f"{i+1}: {line}" for i, line in enumerate(lines)]
+
+        try:
+            with open(output_path, 'w', encoding='utf-8') as outfile:
+                outfile.writelines(modified)
+        except PermissionError:
+            print(f"Error: Cannot write to '{output_path}'.")
+        else:
+            print(f"Successfully wrote modified content to '{output_path}'.")
